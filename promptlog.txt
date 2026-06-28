@@ -1,0 +1,236 @@
+# PROMPT_LOG.md
+
+
+
+## Overview
+
+This project was developed with the assistance of AI-based coding tools (GitHub Copilot/ChatGPT) to improve development productivity, accelerate boilerplate generation, validate implementation approaches, and enhance code quality. All generated suggestions were reviewed, modified where necessary, and integrated after manual verification.
+
+---
+
+## Prompt 1 – Project Architecture
+
+**Objective:** Establish a scalable and maintainable project structure.
+
+**Prompt:**
+
+> Design a production-ready Spring Boot 3 REST API project using Java 21 and Maven following a layered architecture. Organize the project into Controller, Service, Repository, Validation, DTO, Exception Handling, and Configuration packages while adhering to SOLID design principles.
+
+**Outcome:**
+
+* Defined clean package hierarchy
+* Improved separation of concerns
+* Established maintainable project structure
+
+---
+
+## Prompt 2 – API Contract Design
+
+**Objective:** Model request and response objects according to the assessment specification.
+
+**Prompt:**
+
+> Create request and response DTOs for a Portfolio Performance Attribution API. Include Jakarta Bean Validation annotations, meaningful field names, and a structure aligned with REST API best practices.
+
+**Outcome:**
+
+* Request DTO
+* Response DTO
+* Group request model
+* Group contribution model
+
+---
+
+## Prompt 3 – Domain Modeling
+
+**Objective:** Improve readability through strongly typed domain values.
+
+**Prompt:**
+
+> Suggest appropriate enum types for pricing source and processing status to eliminate hard-coded string literals and improve code maintainability.
+
+**Outcome:**
+
+* PricingMode enum
+* ProcessingStatus enum
+
+---
+
+## Prompt 4 – Business Logic Design
+
+**Objective:** Implement the portfolio attribution calculation.
+
+**Prompt:**
+
+> Design the service layer responsible for calculating portfolio contribution using the formula Contribution = Weight × Return / 100. Aggregate individual contributions into a portfolio-level result while keeping the implementation modular and testable.
+
+**Outcome:**
+
+* Modular business logic
+* Clear separation between orchestration and calculation
+* Improved maintainability
+
+---
+
+## Prompt 5 – Resiliency Implementation
+
+**Objective:** Implement graceful degradation when pricing data is unavailable.
+
+**Prompt:**
+
+> Design a pricing service that first attempts to use the primary return value. If unavailable, automatically switch to a configured fallback value while recording the pricing source for each portfolio group.
+
+**Outcome:**
+
+* Primary pricing support
+* Fallback pricing support
+* Pricing source tracking
+* Warning generation
+
+---
+
+## Prompt 6 – Validation Strategy
+
+**Objective:** Centralize business rule validation.
+
+**Prompt:**
+
+> Implement a reusable validation component that verifies the portfolio weight totals remain between 99% and 101%. Throw a custom business exception when validation fails.
+
+**Outcome:**
+
+* Centralized validation
+* Custom exception handling
+* Reusable validation component
+
+---
+
+## Prompt 7 – Idempotency
+
+**Objective:** Prevent duplicate request processing.
+
+**Prompt:**
+
+> Implement idempotency for the API using requestId. Store processed responses in an in-memory cache and return the cached response when duplicate requests are received.
+
+**Outcome:**
+
+* Request caching
+* Duplicate request detection
+* Consistent API behavior
+
+---
+
+## Prompt 8 – Exception Handling
+
+**Objective:** Standardize error responses.
+
+**Prompt:**
+
+> Design a global exception handling mechanism using @RestControllerAdvice that returns consistent JSON error responses for validation failures, business exceptions, and unexpected system errors.
+
+**Outcome:**
+
+* Consistent API error responses
+* Centralized exception handling
+* Improved client experience
+
+---
+
+## Prompt 9 – REST Controller
+
+**Objective:** Implement the API endpoint.
+
+**Prompt:**
+
+> Generate a REST controller exposing POST /api/performance/attribution. Delegate business processing to the service layer and keep the controller focused on request validation and response generation.
+
+**Outcome:**
+
+* Thin controller
+* Service delegation
+* Clean REST implementation
+
+---
+
+## Prompt 10 – Unit Testing
+
+**Objective:** Improve code quality through automated testing.
+
+**Prompt:**
+
+> Generate JUnit 5 and Mockito test cases covering successful attribution calculation, fallback pricing, degraded processing, invalid weight validation, idempotent request handling, and controller endpoint validation.
+
+**Outcome:**
+
+* Business logic tests
+* Validation tests
+* Controller tests
+* Repository tests
+
+---
+
+## Prompt 11 – Code Review and Refactoring
+
+**Objective:** Improve maintainability.
+
+**Prompt:**
+
+> Review the implementation and recommend refactoring opportunities to improve readability, reduce duplication, simplify methods, and align the codebase with clean code principles.
+
+**Outcome:**
+
+* Improved readability
+* Smaller methods
+* Better naming conventions
+* Reduced code duplication
+
+---
+
+## Prompt 12 – Documentation
+
+**Objective:** Produce professional project documentation.
+
+**Prompt:**
+
+> Generate a comprehensive README including project overview, architecture, assumptions, build instructions, API specification, sample requests/responses, testing approach, and execution steps.
+
+**Outcome:**
+
+* Developer-friendly documentation
+* API usage guide
+* Build and execution instructions
+
+---
+
+## Prompt 13 – API Validation
+
+**Objective:** Verify implementation using Postman.
+
+**Prompt:**
+
+> Generate representative Postman test scenarios covering successful execution, validation failures, fallback pricing, degraded responses, review-required scenarios, and duplicate request handling.
+
+**Outcome:**
+
+* Functional API verification
+* Edge case validation
+* Regression testing support
+
+---
+
+# AI Usage Summary
+
+AI-assisted development was used primarily as an engineering productivity tool for:
+
+* Project scaffolding
+* API contract generation
+* Architectural guidance
+* Business logic refinement
+* Validation strategy
+* Exception handling
+* Unit test generation
+* Documentation
+* Code review and refactoring recommendations
+
+All AI-generated content was manually reviewed, adapted, integrated, and validated before inclusion in the final solution. Business rules, implementation decisions, debugging, testing, and overall project integration were completed through developer oversight to ensure correctness and maintainability.
